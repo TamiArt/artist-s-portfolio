@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { Search, Paintbrush, Sparkles, Home, Baby, Share2 } from 'lucide-react';
@@ -118,15 +118,15 @@ function getPolarPoint(angle: number, radius: number) {
 function getMenuSymbol(itemId: string) {
   switch (itemId) {
     case '1':
-      return <Paintbrush className="w-4 h-4 text-white" strokeWidth={1.25} />;
+      return <Paintbrush className="h-8 w-8 text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.95)] min-[380px]:h-9 min-[380px]:w-9 md:h-4 md:w-4" strokeWidth={1.5} />;
     case '2':
-      return <Sparkles className="w-4 h-4 text-white" strokeWidth={1.25} />;
+      return <Sparkles className="h-8 w-8 text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.95)] min-[380px]:h-9 min-[380px]:w-9 md:h-4 md:w-4" strokeWidth={1.5} />;
     case '3':
-      return <Home className="w-4 h-4 text-white" strokeWidth={1.25} />;
+      return <Home className="h-8 w-8 text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.95)] min-[380px]:h-9 min-[380px]:w-9 md:h-4 md:w-4" strokeWidth={1.5} />;
     case '4':
-      return <Baby className="w-4 h-4 text-white" strokeWidth={1.25} />;
+      return <Baby className="h-8 w-8 text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.95)] min-[380px]:h-9 min-[380px]:w-9 md:h-4 md:w-4" strokeWidth={1.5} />;
     case '5':
-      return <Share2 className="w-4 h-4 text-white" strokeWidth={1.25} />;
+      return <Share2 className="h-8 w-8 text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.95)] min-[380px]:h-9 min-[380px]:w-9 md:h-4 md:w-4" strokeWidth={1.5} />;
     default:
       return null;
   }
@@ -138,6 +138,20 @@ export function HomePage() {
   const navigate = useNavigate();
   // Хранит идентификатор пункта меню, на который наведен курсор.
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const [isMobileOrbit, setIsMobileOrbit] = useState(false);
+
+  useEffect(() => {
+    const syncViewport = () => {
+      setIsMobileOrbit(window.innerWidth < 768);
+    };
+
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+
+    return () => {
+      window.removeEventListener('resize', syncViewport);
+    };
+  }, []);
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#1a1410]">
@@ -196,7 +210,7 @@ export function HomePage() {
 
       {/* Mobile top bar */}
       <div
-        className="absolute top-0 left-0 right-0 z-20 grid grid-cols-3 items-center gap-2 px-3 py-4 sm:px-4 md:hidden"
+        className="absolute top-0 left-0 right-0 z-20 flex flex-wrap items-center justify-start gap-2 px-3 py-4 sm:px-4 md:hidden"
         style={DASHBOARD_TEXT_STYLE}
       >
         <button
@@ -208,7 +222,7 @@ export function HomePage() {
         <motion.button
           type="button"
           onClick={() => navigate('/case-study')}
-          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-center text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
+          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-left text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2 }}
@@ -217,11 +231,54 @@ export function HomePage() {
         </motion.button>
         <button
           onClick={() => navigate('/contact')}
-          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-right text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
+          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-left text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
         >
           Контакты
         </button>
       </div>
+
+      {isMobileOrbit && (
+        <div className="absolute left-3 top-[8.8rem] z-20 flex w-[45vw] max-w-[12.75rem] min-w-[10.1rem] flex-col items-start gap-2.5 min-[380px]:top-[9.8rem] min-[380px]:w-[44vw] sm:left-4 md:hidden">
+          {menuItems.map((item, index) => {
+            const body = MENU_BODY_BY_ID[item.id] ?? DEFAULT_MENU_BODY;
+
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.path)}
+                className="group relative flex w-full items-center gap-1 overflow-hidden rounded-[1.3rem] border border-white/14 bg-transparent px-[3px] py-[5px] text-left text-white backdrop-blur-[3px] shadow-[0_14px_38px_rgba(0,0,0,0.18)] transition-all duration-300 hover:border-white/22 hover:bg-transparent"
+                style={DASHBOARD_TEXT_STYLE}
+                initial={{ opacity: 0, x: -18 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.08 * index }}
+              >
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_42%,rgba(255,255,255,0)_100%)] opacity-25" />
+                <div className="pointer-events-none absolute inset-x-2 top-0 h-px bg-white/18 blur-[0.4px]" />
+
+                <div
+                  className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center border border-white/28 bg-gradient-to-br ${body.gradient} shadow-[0_10px_24px_rgba(0,0,0,0.3)] min-[380px]:h-10 min-[380px]:w-10 ${body.shape}`}
+                >
+                  {body.ring && (
+                    <div className="absolute -inset-1.5 rounded-full border border-white/35 opacity-85 rotate-[-18deg]" />
+                  )}
+                  <div className={`absolute inset-[3px] bg-white/14 ${body.shape}`} />
+                  <div className="absolute left-[0.42rem] top-[0.38rem] h-3.5 w-5 rounded-full bg-white/40 blur-[1px]" />
+                  <div className="relative z-10 flex items-center justify-center brightness-125">
+                    {getMenuSymbol(item.id)}
+                  </div>
+                </div>
+
+                <div className="relative z-10 min-w-0">
+                  <div className="text-[0.86rem] font-semibold leading-[1.02] min-[380px]:text-[0.93rem]">
+                    {item.name}
+                  </div>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Starfield particles */}
       {STAR_PARTICLES.map((particle, i) => {
@@ -250,7 +307,7 @@ export function HomePage() {
       })}
 
       {/* Center Orbit System */}
-      <div className="absolute top-[60%] md:top-[59%] left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.56] sm:scale-[0.72] md:scale-[0.9] lg:scale-100">
+      <div className="absolute top-[58%] min-[380px]:top-[60%] sm:top-[54%] md:top-[59%] left-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.47] min-[380px]:scale-[0.55] sm:scale-[0.67] md:scale-[0.9] lg:scale-100">
         {/* Glass sphere background */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
@@ -354,7 +411,7 @@ export function HomePage() {
         })}
 
         {/* Menu Items on Orbit */}
-        {menuItems.map((item) => {
+        {!isMobileOrbit && menuItems.map((item) => {
           const point = getPolarPoint(item.angle, item.distance);
           const isHovered = hoveredItem === item.id;
           const body = MENU_BODY_BY_ID[item.id] ?? DEFAULT_MENU_BODY;
@@ -379,7 +436,7 @@ export function HomePage() {
                 transition={{ duration: 0.4, ease: "easeOut" }}
               >
                 {/* Космическое тело: планета/астероид с кратерами и кольцами */}
-                <div className={`relative w-14 h-14 flex items-center justify-center bg-gradient-to-br ${body.gradient} backdrop-blur-lg border border-white/30 shadow-2xl ${body.shape}`}
+                <div className={`relative flex h-[4.8rem] w-[4.8rem] items-center justify-center bg-gradient-to-br ${body.gradient} backdrop-blur-lg border border-white/30 shadow-2xl min-[380px]:h-[5.15rem] min-[380px]:w-[5.15rem] md:h-14 md:w-14 ${body.shape}`}
                   style={{
                     boxShadow: isHovered 
                       ? '0 16px 32px rgba(0,0,0,0.38), 0 0 20px rgba(180,220,255,0.35)'
@@ -409,7 +466,7 @@ export function HomePage() {
                   transition={{ duration: 0.2 }}
                 >
                   <div
-                    className="text-xs font-light whitespace-nowrap text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-sm"
+                    className="max-w-[10.8rem] text-[1.12rem] font-semibold leading-[1.08] whitespace-normal text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.72)] min-[380px]:max-w-[11.5rem] min-[380px]:text-[1.22rem] sm:text-[1.06rem] md:max-w-none md:text-sm md:font-light md:whitespace-nowrap"
                     style={DASHBOARD_TEXT_STYLE}
                   >
                     {item.name}
@@ -440,7 +497,7 @@ export function HomePage() {
 
       {/* Bottom Left - Manifesto Panel */}
       <motion.div
-        className="absolute bottom-4 sm:bottom-6 md:bottom-12 left-4 sm:left-6 md:left-12 max-w-[92vw] sm:max-w-md md:max-w-sm z-10"
+        className="absolute bottom-4 left-4 z-10 hidden max-w-[92vw] sm:bottom-6 sm:left-6 sm:max-w-md md:block md:bottom-12 md:left-12 md:max-w-sm"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.5, delay: 0.5 }}

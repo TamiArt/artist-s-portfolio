@@ -12,26 +12,31 @@ export function Contact() {
       icon: <Mail className="h-5 w-5 text-white" />,
       label: 'Электронная почта',
       value: 'tatyana_nn52@mail.ru',
+      href: 'mailto:tatyana_nn52@mail.ru',
     },
     {
       icon: <Send className="h-5 w-5 text-white" />,
       label: 'Telegram',
       value: '@ar_Tami',
+      href: 'https://t.me/ar_Tami',
     },
     {
       icon: <Instagram className="h-5 w-5 text-white" />,
       label: 'Instagram',
       value: '@artami.studio',
+      href: 'https://www.instagram.com/artami.studio/',
     },
     {
       icon: <span className="text-sm font-semibold tracking-[0.12em] text-white">X</span>,
       label: 'X',
       value: '@artami_art',
+      href: 'https://x.com/artami_art',
     },
     {
       icon: <span className="text-[0.78rem] font-semibold tracking-[0.08em] text-white">VK</span>,
       label: 'VK',
-      value: '@ar_tami',
+      value: 'vk.com/tamiart',
+      href: 'https://vk.com/tamiart',
     },
   ];
 
@@ -95,9 +100,12 @@ export function Contact() {
             <div className="space-y-4 sm:space-y-5">
               {contactMethods.map((method, index) => {
                 return (
-                <motion.div
+                <motion.a
                   key={index}
                   className="group flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 transition-all cursor-pointer hover:border-white/20 hover:bg-white/10 sm:items-center sm:gap-4 sm:p-5"
+                  href={method.href}
+                  target={method.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={method.href.startsWith('mailto:') ? undefined : 'noreferrer'}
                   initial={{ opacity: 0, x: -50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{
@@ -118,7 +126,7 @@ export function Contact() {
                   <div className="hidden text-white/40 transition-colors group-hover:text-white/80 sm:block">
                     →
                   </div>
-                </motion.div>
+                </motion.a>
                 );
               })}
             </div>
