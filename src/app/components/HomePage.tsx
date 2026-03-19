@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
-import { Search, Paintbrush, Sparkles, Home, Baby, Share2, Circle } from 'lucide-react';
+import { Search, Paintbrush, Sparkles, Home, Baby, Share2 } from 'lucide-react';
 import bgImage from "../../assets/bg.png";
 
 interface MenuItem {
@@ -45,8 +45,6 @@ const menuItems: MenuItem[] = [
   { id: '3', name: 'Интерьерный скетчинг', path: '/interior-sketching', angle: 270, distance: 350 },
   { id: '4', name: 'Детская иллюстрация', path: '/childrens-illustration', angle: 302, distance: 340 },
   { id: '5', name: 'Социальные сети и принты', path: '/social-media', angle: 332, distance: 310 },
-  { id: '6', name: 'Масло тест', path: '/oil-test', angle: 356, distance: 280 },
-  { id: '7', name: 'МЖ', path: '/mz', angle: 28, distance: 305 },
 ];
 
 const STAR_PARTICLES: StarParticle[] = Array.from({ length: 50 }, () => ({
@@ -95,16 +93,6 @@ const MENU_BODY_BY_ID: Record<string, MenuBodyConfig> = {
     shape: 'rounded-[40%_60%_47%_53%/57%_44%_56%_43%]',
     ring: true,
   },
-  '6': {
-    gradient: 'from-[#ffd58f] via-[#ffb06d] to-[#ff8a6b]',
-    shape: 'rounded-full',
-    ring: false,
-  },
-  '7': {
-    gradient: 'from-[#ffd1a8] via-[#f1a673] to-[#d9714f]',
-    shape: 'rounded-[52%_48%_40%_60%/45%_52%_48%_55%]',
-    ring: true,
-  },
 };
 
 const DEFAULT_MENU_BODY: MenuBodyConfig = {
@@ -139,10 +127,6 @@ function getMenuSymbol(itemId: string) {
       return <Baby className="w-4 h-4 text-white" strokeWidth={1.25} />;
     case '5':
       return <Share2 className="w-4 h-4 text-white" strokeWidth={1.25} />;
-    case '6':
-      return <Circle className="w-4 h-4 text-white" strokeWidth={1.25} />;
-    case '7':
-      return <Paintbrush className="w-4 h-4 text-white" strokeWidth={1.25} />;
     default:
       return null;
   }
@@ -175,19 +159,19 @@ export function HomePage() {
         <div className="flex gap-8 text-sm text-white">
           <button 
             onClick={() => navigate('/about')}
-            className="hover:text-white transition-colors duration-300"
+            className="cursor-pointer rounded-full px-3 py-1.5 transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_18px_rgba(255,255,255,0.18)]"
           >
-            О проекте
+            Обо мне
           </button>
           <button 
             onClick={() => navigate('/case-study')}
-            className="hover:text-white transition-colors duration-300"
+            className="cursor-pointer rounded-full px-3 py-1.5 transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_18px_rgba(255,255,255,0.18)]"
           >
             Кейсы
           </button>
           <button 
             onClick={() => navigate('/contact')}
-            className="hover:text-white transition-colors duration-300"
+            className="cursor-pointer rounded-full px-3 py-1.5 transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_18px_rgba(255,255,255,0.18)]"
           >
             Контакты
           </button>
@@ -212,26 +196,28 @@ export function HomePage() {
 
       {/* Mobile top bar */}
       <div
-        className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-4 md:hidden"
+        className="absolute top-0 left-0 right-0 z-20 grid grid-cols-3 items-center gap-2 px-3 py-4 sm:px-4 md:hidden"
         style={DASHBOARD_TEXT_STYLE}
       >
         <button
           onClick={() => navigate('/about')}
-          className="text-sm text-white transition-colors duration-300 hover:text-white/80"
+          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-left text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
         >
-          О проекте
+          Обо мне
         </button>
-        <motion.h1
-          className="text-lg font-light tracking-wider text-white"
+        <motion.button
+          type="button"
+          onClick={() => navigate('/case-study')}
+          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-center text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2 }}
         >
-          манифест
-        </motion.h1>
+          Кейсы
+        </motion.button>
         <button
           onClick={() => navigate('/contact')}
-          className="text-sm text-white transition-colors duration-300 hover:text-white/80"
+          className="min-w-0 cursor-pointer whitespace-nowrap rounded-full px-2 py-1 text-right text-[0.75rem] text-white transition-all duration-300 hover:bg-white/10 hover:text-white hover:shadow-[0_0_16px_rgba(255,255,255,0.16)] sm:text-sm"
         >
           Контакты
         </button>

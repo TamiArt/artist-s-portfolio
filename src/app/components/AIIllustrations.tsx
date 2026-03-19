@@ -159,36 +159,6 @@ function ProcessCard({
   );
 }
 
-function ProcessTrack() {
-  return (
-    <motion.div
-      className="flex items-center gap-4 pt-8 sm:pt-10"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.9, delay: 0.15 }}
-    >
-      <div className="min-w-[4.5rem] leading-none">
-        <p className="text-[2.7rem] font-light tracking-[0.26em] text-[#5d92d9] [text-shadow:0_0_18px_rgba(93,146,217,0.45)]">
-          AI 2
-        </p>
-        <p className="mt-3 text-[2.1rem] font-light tracking-[0.18em] text-[#2b4677]">20</p>
-      </div>
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="relative h-3 w-[8rem] sm:w-[10rem] rounded-full bg-[#8fb6e8] shadow-[0_0_25px_rgba(143,182,232,0.35)]">
-          <div className="absolute left-[14%] top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7da6dd] bg-white shadow-[0_0_0_4px_rgba(187,214,255,0.6)]" />
-        </div>
-        <div className="relative h-3 w-[8rem] sm:w-[10rem] rounded-full bg-white/85 shadow-[0_0_25px_rgba(255,255,255,0.2)]">
-          <div className="absolute left-[58%] top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.35)]" />
-        </div>
-        <div
-          className="h-0 w-0 border-y-[14px] border-l-[24px] border-y-transparent border-l-white/95 drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]"
-          aria-hidden="true"
-        />
-      </div>
-    </motion.div>
-  );
-}
-
 function ShowcaseControls({
   currentIndex,
   total,
@@ -489,7 +459,7 @@ export function AIIllustrations() {
           AI ILLUSTRATIONS
         </motion.h1>
 
-        <div className="mt-8 flex flex-col gap-8 md:mt-6 md:flex-row md:items-start md:justify-between md:gap-12">
+        <div className="mt-8">
           <div className="flex items-start justify-between gap-5 sm:gap-8 md:justify-start">
             {processCards.map((card) => (
               <ProcessCard
@@ -502,9 +472,6 @@ export function AIIllustrations() {
                   .filter((image): image is AIImage => Boolean(image))}
               />
             ))}
-          </div>
-          <div className="md:flex-1 md:pt-2">
-            <ProcessTrack />
           </div>
         </div>
 

@@ -22,7 +22,7 @@ export function AboutManifesto() {
   ];
 
   return (
-    <div className="relative w-screen min-h-screen md:h-screen overflow-y-auto md:overflow-hidden bg-gradient-to-br from-[#2a1810] via-[#1a1410] to-[#0a0a08]">
+    <div className="relative min-h-screen overflow-y-auto bg-gradient-to-br from-[#2a1810] via-[#1a1410] to-[#0a0a08]">
       <NavigationControls onBack={() => navigate('/')} onHome={() => navigate('/')} />
 
       {/* Ethereal background */}
@@ -41,46 +41,45 @@ export function AboutManifesto() {
         }}
       />
 
-      {/* Title */}
-      <motion.div
-        className="absolute top-20 md:top-24 left-1/2 -translate-x-1/2 text-center z-10 px-4 w-full"
-        initial={{ opacity: 0, y: -30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-      >
-        <h1 className="text-3xl sm:text-4xl md:text-6xl font-light text-white tracking-wider mb-3 md:mb-4">
-          О проекте / Манифест
-        </h1>
-        <p className="text-white/60 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-          Философия алгоритмической живописи
-        </p>
-      </motion.div>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 pb-10 pt-24 sm:px-6 md:px-8 md:pb-12 md:pt-28">
+        {/* Title */}
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          <h1 className="mb-3 text-3xl font-light tracking-wider text-white sm:text-4xl md:mb-4 md:text-6xl">
+            Обо мне / Манифест
+          </h1>
+          <p className="mx-auto max-w-2xl text-sm text-white/60 sm:text-base md:text-lg">
+            Философия алгоритмической живописи
+          </p>
+        </motion.div>
 
-      {/* Main manifesto content */}
-      <div className="relative md:absolute w-full max-w-4xl px-4 sm:px-6 md:px-8 pt-44 md:pt-0 pb-16 md:pb-0 mx-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:mt-8">
         {/* Core statement */}
         <motion.div
-          className="text-center mb-16"
+          className="mt-10 text-center md:mt-14 md:px-6"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.3 }}
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-white mb-5 md:mb-6 leading-relaxed">
+          <h2 className="mb-5 text-2xl font-light leading-relaxed text-white sm:text-3xl md:mb-6 md:text-4xl">
             Я создаю искусство для эпохи,<br />
             где человек и алгоритм больше не соперники.
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-white/70 leading-relaxed">
+          <p className="text-base leading-relaxed text-white/70 sm:text-lg md:text-xl">
             Мои работы — это тактильные доказательства того,<br />
             что цифровое может быть живым, а живое — цифровым.
           </p>
         </motion.div>
 
         {/* Principles */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
           {manifestoPrinciples.map((principle, index) => (
             <motion.div
               key={index}
-              className="relative p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl"
+              className="relative rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -90,9 +89,8 @@ export function AboutManifesto() {
               }}
               whileHover={{ y: -10, borderColor: 'rgba(255,255,255,0.3)' }}
             >
-              {/* Accent dot */}
               <motion.div
-                className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-gradient-to-br from-orange-400 to-cyan-400"
+                className="absolute -top-3 left-1/2 h-6 w-6 -translate-x-1/2 rounded-full bg-gradient-to-br from-orange-400 to-cyan-400"
                 animate={{
                   scale: [1, 1.2, 1],
                   opacity: [0.7, 1, 0.7],
@@ -105,10 +103,10 @@ export function AboutManifesto() {
                 }}
               />
 
-              <h3 className="text-lg font-light text-white mb-3 text-center">
+              <h3 className="mb-3 text-center text-lg font-light text-white">
                 {principle.title}
               </h3>
-              <p className="text-white/60 text-sm text-center leading-relaxed">
+              <p className="text-center text-sm leading-relaxed text-white/60">
                 {principle.description}
               </p>
             </motion.div>
@@ -117,39 +115,39 @@ export function AboutManifesto() {
 
         {/* Signature */}
         <motion.div
-          className="text-center mt-16"
+          className="mt-12 text-center md:mt-16"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 2 }}
         >
-          <p className="text-white/80 text-2xl font-light mb-2">ArTami</p>
-          <p className="text-white/40 text-sm">
+          <p className="mb-2 text-2xl font-light text-white/80">ArTami</p>
+          <p className="text-sm text-white/40">
             Художник • Дизайнер • Исследователь
           </p>
         </motion.div>
-      </div>
 
-      {/* Ethical position */}
-      <motion.div
-        className="relative md:absolute mt-2 md:mt-0 pb-8 md:pb-0 md:bottom-8 left-1/2 -translate-x-1/2 text-center max-w-2xl px-4"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 2.5 }}
-      >
-        <div className="flex items-center justify-center gap-3 sm:gap-5 md:gap-8 text-white/60 text-[11px] sm:text-xs md:text-sm flex-wrap">
-          <div>
-            <span className="text-orange-400">ИИ</span> — это кисть
+        {/* Ethical position */}
+        <motion.div
+          className="mx-auto mt-10 max-w-2xl px-2 text-center md:mt-auto md:pt-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 2.5 }}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-white/60 sm:gap-5 sm:text-xs md:gap-8 md:text-sm">
+            <div>
+              <span className="text-orange-400">ИИ</span> — это кисть
+            </div>
+            <div className="h-1 w-1 rounded-full bg-white/40" />
+            <div>
+              <span className="text-cyan-400">Человек</span> — автор
+            </div>
+            <div className="h-1 w-1 rounded-full bg-white/40" />
+            <div>
+              Алгоритм усиливает замысел
+            </div>
           </div>
-          <div className="w-1 h-1 bg-white/40 rounded-full" />
-          <div>
-            <span className="text-cyan-400">Человек</span> — автор
-          </div>
-          <div className="w-1 h-1 bg-white/40 rounded-full" />
-          <div>
-            Алгоритм усиливает замысел
-          </div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

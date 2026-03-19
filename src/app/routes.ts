@@ -1,6 +1,5 @@
 import { createBrowserRouter } from "react-router";
 import { HomePage } from "./components/HomePage";
-import { OilPaintings } from "./components/OilPaintings";
 import { AIIllustrations } from "./components/AIIllustrations";
 import { InteriorSketchingBook } from "./components/InteriorSketchingBook";
 import { ChildrensIllustration } from "./components/ChildrensIllustration";
@@ -8,7 +7,6 @@ import { SocialMedia } from "./components/SocialMedia";
 import { CaseStudy } from "./components/CaseStudy";
 import { AboutManifesto } from "./components/AboutManifesto";
 import { Contact } from "./components/Contact";
-import { OilTest } from "./components/OilTest";
 import { MZh } from "./components/MZh";
 
 export const router = createBrowserRouter([
@@ -18,7 +16,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/oil-paintings",
-    Component: OilPaintings,
+    Component: MZh,
   },
   {
     path: "/ai-illustrations",
@@ -35,14 +33,6 @@ export const router = createBrowserRouter([
   {
     path: "/social-media",
     Component: SocialMedia,
-  },
-  {
-    path: "/oil-test",
-    Component: OilTest,
-  },
-  {
-    path: "/mz",
-    Component: MZh,
   },
   {
     path: "/case-study",

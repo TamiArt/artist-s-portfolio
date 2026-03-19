@@ -191,6 +191,9 @@ export function MZh() {
   const [hallIndex, setHallIndex] = useState(1);
   const [navigationDirection, setNavigationDirection] = useState(0);
   const currentHall = halls[hallIndex];
+  const stageStyle = {
+    width: 'max(100vw, calc(100dvh * 1.5))',
+  };
 
   const goToPreviousHall = () => {
     if (hallIndex === 0) return;
@@ -211,7 +214,7 @@ export function MZh() {
       <NavigationControls onBack={() => navigate('/')} onHome={() => navigate('/')} />
 
       <motion.h1
-        className="pointer-events-none absolute left-1/2 top-24 z-30 w-full max-w-[90vw] -translate-x-1/2 px-6 text-center text-2xl font-light leading-[1.15] tracking-[0.12em] text-white sm:top-28 sm:text-3xl md:top-20 md:text-5xl"
+        className="pointer-events-none absolute left-1/2 top-24 z-30 w-full max-w-[90vw] -translate-x-1/2 px-6 text-center text-xl font-light leading-[1.15] tracking-[0.12em] text-white sm:top-28 sm:text-3xl md:top-20 md:text-5xl"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9 }}
@@ -221,8 +224,8 @@ export function MZh() {
         материю
       </motion.h1>
 
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative aspect-[3/2]" style={{ width: 'min(100vw, calc(100vh * 1.5))' }}>
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+        <div className="relative aspect-[3/2]" style={stageStyle}>
           <AnimatePresence custom={navigationDirection} mode="wait">
             <motion.div
               key={currentHall.id}
@@ -261,6 +264,30 @@ export function MZh() {
         </div>
       </div>
 
+      <div className="fixed bottom-6 left-1/2 z-30 flex w-[calc(100vw-1.5rem)] max-w-[28rem] -translate-x-1/2 items-center justify-center gap-2 sm:bottom-8 sm:gap-4">
+        <motion.button
+          type="button"
+          className="min-w-0 flex-1 whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-3 py-2 text-xs text-white/70 backdrop-blur-md transition hover:bg-black/50 disabled:cursor-default disabled:opacity-45 sm:px-6 sm:py-3 sm:text-sm"
+          animate={{ opacity: hallIndex === 0 ? 0.45 : [0.55, 1, 0.55] }}
+          transition={{ duration: 2, repeat: hallIndex === 0 ? 0 : Infinity }}
+          onClick={goToPreviousHall}
+          disabled={hallIndex === 0}
+        >
+          ← Поворот влево
+        </motion.button>
+        <div className="hidden h-2.5 w-2.5 rounded-full bg-white/55 sm:block" />
+        <motion.button
+          type="button"
+          className="min-w-0 flex-1 whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-3 py-2 text-xs text-white/70 backdrop-blur-md transition hover:bg-black/50 disabled:cursor-default disabled:opacity-45 sm:px-6 sm:py-3 sm:text-sm"
+          animate={{ opacity: hallIndex === halls.length - 1 ? 0.45 : [0.55, 1, 0.55] }}
+          transition={{ duration: 2, repeat: hallIndex === halls.length - 1 ? 0 : Infinity, delay: 1 }}
+          onClick={goToNextHall}
+          disabled={hallIndex === halls.length - 1}
+        >
+          Поворот вправо →
+        </motion.button>
+      </div>
+
       <AnimatePresence>
         {selectedImage && (
           <motion.div
@@ -272,7 +299,7 @@ export function MZh() {
           >
             <button
               type="button"
-              className="absolute right-4 top-4 z-[80] flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/50 text-[2rem] leading-none text-white transition hover:bg-black/70"
+              className="absolute right-3 top-3 z-[80] flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/50 text-[1.85rem] leading-none text-white transition hover:bg-black/70 sm:right-4 sm:top-4 sm:h-12 sm:w-12 sm:text-[2rem]"
               onClick={() => setSelectedImage(null)}
               aria-label="Закрыть"
             >
@@ -291,30 +318,6 @@ export function MZh() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <div className="fixed bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 sm:bottom-8 sm:gap-4">
-        <motion.button
-          type="button"
-          className="whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-5 py-3 text-sm text-white/70 backdrop-blur-md transition hover:bg-black/50 disabled:cursor-default disabled:opacity-45 sm:px-6"
-          animate={{ opacity: hallIndex === 0 ? 0.45 : [0.55, 1, 0.55] }}
-          transition={{ duration: 2, repeat: hallIndex === 0 ? 0 : Infinity }}
-          onClick={goToPreviousHall}
-          disabled={hallIndex === 0}
-        >
-          ← Поворот влево
-        </motion.button>
-        <div className="h-2.5 w-2.5 rounded-full bg-white/55" />
-        <motion.button
-          type="button"
-          className="whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-5 py-3 text-sm text-white/70 backdrop-blur-md transition hover:bg-black/50 disabled:cursor-default disabled:opacity-45 sm:px-6"
-          animate={{ opacity: hallIndex === halls.length - 1 ? 0.45 : [0.55, 1, 0.55] }}
-          transition={{ duration: 2, repeat: hallIndex === halls.length - 1 ? 0 : Infinity, delay: 1 }}
-          onClick={goToNextHall}
-          disabled={hallIndex === halls.length - 1}
-        >
-          Поворот вправо →
-        </motion.button>
-      </div>
     </div>
   );
 }

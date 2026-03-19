@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { NavigationControls } from './NavigationControls';
 import playImage from '../../assets/prints/play.jpg';
@@ -6,10 +7,21 @@ import dailyPlanner3 from '../../assets/prints/daily planner3.jpg';
 import dailyPlanner4 from '../../assets/prints/daily planner4.jpg';
 import dailyPlanner5 from '../../assets/prints/daily planner5.jpg';
 
+type SocialMediaArtwork = {
+  src: string;
+  alt: string;
+};
+
 // Показывает раздел с гибридной подачей digital-контента и печатных материалов.
 export function SocialMedia() {
   const navigate = useNavigate();
-  const dailyPlannerPrints = [dailyPlanner3, dailyPlanner4, dailyPlanner5];
+  const [selectedArtwork, setSelectedArtwork] = useState<SocialMediaArtwork | null>(null);
+  const mainArtwork = { src: playImage, alt: 'Главная работа Play' };
+  const dailyPlannerPrints = [
+    { src: dailyPlanner3, alt: 'Daily Planner 3' },
+    { src: dailyPlanner4, alt: 'Daily Planner 4' },
+    { src: dailyPlanner5, alt: 'Daily Planner 5' },
+  ];
 
   return (
     <div className="relative w-screen min-h-screen md:h-screen overflow-y-auto md:overflow-hidden bg-gradient-to-r from-[#0a1628] via-[#2a2520] to-[#d4c4a8]">
@@ -41,25 +53,36 @@ export function SocialMedia() {
         </div>
         <div className="rounded-2xl border border-amber-200/20 bg-black/25 backdrop-blur-md p-4">
           <h2 className="text-amber-100 text-sm mb-2">Главная работа</h2>
-          <div className="aspect-square rounded-lg overflow-hidden bg-white/10">
+          <button
+            type="button"
+            className="aspect-square w-full cursor-zoom-in rounded-lg overflow-hidden border-0 bg-white/10 p-0"
+            onClick={() => setSelectedArtwork(mainArtwork)}
+            aria-label={`Открыть ${mainArtwork.alt}`}
+          >
             <img
-              src={playImage}
-              alt="Главная работа Play"
+              src={mainArtwork.src}
+              alt={mainArtwork.alt}
               className="w-full h-full object-cover"
             />
-          </div>
+          </button>
         </div>
         <div className="rounded-2xl border border-amber-900/20 bg-[#d4c4a8]/15 backdrop-blur-md p-4">
           <h2 className="text-amber-100 text-sm mb-2">Печать и постеры</h2>
           <div className="grid grid-cols-3 gap-3">
-            {dailyPlannerPrints.map((imageSrc, index) => (
-              <div key={imageSrc} className="aspect-[3/4] rounded overflow-hidden bg-white/10">
+            {dailyPlannerPrints.map((artwork) => (
+              <button
+                key={artwork.src}
+                type="button"
+                className="aspect-[3/4] cursor-zoom-in rounded overflow-hidden border-0 bg-white/10 p-0"
+                onClick={() => setSelectedArtwork(artwork)}
+                aria-label={`Открыть ${artwork.alt}`}
+              >
                 <img
-                  src={imageSrc}
-                  alt={`Daily Planner ${index + 3}`}
+                  src={artwork.src}
+                  alt={artwork.alt}
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -213,13 +236,18 @@ export function SocialMedia() {
             }}
           >
             {/* Inner frame */}
-            <div className="relative w-full h-full bg-white rounded-sm overflow-hidden shadow-inner">
+            <button
+              type="button"
+              className="relative h-full w-full cursor-zoom-in overflow-hidden rounded-sm border-0 bg-white p-0 shadow-inner"
+              onClick={() => setSelectedArtwork(mainArtwork)}
+              aria-label={`Открыть ${mainArtwork.alt}`}
+            >
               <img
-                src={playImage}
-                alt="Главная работа Play"
+                src={mainArtwork.src}
+                alt={mainArtwork.alt}
                 className="w-full h-full object-cover"
               />
-            </div>
+            </button>
           </div>
 
           {/* Label below frame */}
@@ -280,11 +308,18 @@ export function SocialMedia() {
               boxShadow: '5px 5px 20px rgba(0,0,0,0.2)',
             }}
           >
-            <img
-              src={dailyPlannerPrints[0]}
-              alt="Daily Planner 3"
-              className="w-full h-full rounded-sm object-cover"
-            />
+            <button
+              type="button"
+              className="h-full w-full cursor-zoom-in rounded-sm border-0 bg-transparent p-0"
+              onClick={() => setSelectedArtwork(dailyPlannerPrints[0])}
+              aria-label={`Открыть ${dailyPlannerPrints[0].alt}`}
+            >
+              <img
+                src={dailyPlannerPrints[0].src}
+                alt={dailyPlannerPrints[0].alt}
+                className="w-full h-full rounded-sm object-cover"
+              />
+            </button>
             
             <div className="absolute bottom-2 left-2 right-2 text-center text-[8px] text-gray-600">
               DAILY PLANNER
@@ -304,11 +339,18 @@ export function SocialMedia() {
               boxShadow: '8px 8px 30px rgba(0,0,0,0.25)',
             }}
           >
-            <img
-              src={dailyPlannerPrints[1]}
-              alt="Daily Planner 4"
-              className="w-full h-full rounded-sm object-cover"
-            />
+            <button
+              type="button"
+              className="h-full w-full cursor-zoom-in rounded-sm border-0 bg-transparent p-0"
+              onClick={() => setSelectedArtwork(dailyPlannerPrints[1])}
+              aria-label={`Открыть ${dailyPlannerPrints[1].alt}`}
+            >
+              <img
+                src={dailyPlannerPrints[1].src}
+                alt={dailyPlannerPrints[1].alt}
+                className="w-full h-full rounded-sm object-cover"
+              />
+            </button>
             
             <div className="absolute bottom-3 left-3 right-3 text-center text-xs text-gray-600">
               DAILY PLANNER
@@ -329,32 +371,22 @@ export function SocialMedia() {
               transform: 'rotate(-2deg)',
             }}
           >
-            <img
-              src={dailyPlannerPrints[2]}
-              alt="Daily Planner 5"
-              className="w-full h-full rounded-sm object-cover"
-            />
+            <button
+              type="button"
+              className="h-full w-full cursor-zoom-in rounded-sm border-0 bg-transparent p-0"
+              onClick={() => setSelectedArtwork(dailyPlannerPrints[2])}
+              aria-label={`Открыть ${dailyPlannerPrints[2].alt}`}
+            >
+              <img
+                src={dailyPlannerPrints[2].src}
+                alt={dailyPlannerPrints[2].alt}
+                className="w-full h-full rounded-sm object-cover"
+              />
+            </button>
             
             <div className="absolute bottom-2 left-2 right-2 text-center text-[8px] text-gray-600">
               DAILY PLANNER
             </div>
-          </div>
-        </motion.div>
-
-        {/* Art supplies on shelf */}
-        <motion.div
-          className="absolute bottom-[8%] right-[5%] flex gap-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-        >
-          {/* Brush holder */}
-          <div className="w-16 h-24 bg-gradient-to-b from-amber-600 to-amber-800 rounded-md shadow-lg" />
-          {/* Paint tubes */}
-          <div className="flex flex-col gap-2">
-            <div className="w-12 h-3 bg-red-500 rounded-full shadow" />
-            <div className="w-12 h-3 bg-blue-500 rounded-full shadow" />
-            <div className="w-12 h-3 bg-yellow-500 rounded-full shadow" />
           </div>
         </motion.div>
 
@@ -388,6 +420,37 @@ export function SocialMedia() {
         </div>
       </motion.div>
       </div>
+
+      <AnimatePresence>
+        {selectedArtwork && (
+          <motion.div
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedArtwork(null)}
+          >
+            <button
+              type="button"
+              className="absolute right-4 top-4 z-[90] flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/50 text-[2rem] leading-none text-white transition hover:bg-black/70"
+              onClick={() => setSelectedArtwork(null)}
+              aria-label="Закрыть"
+            >
+              ×
+            </button>
+            <motion.img
+              src={selectedArtwork.src}
+              alt={selectedArtwork.alt}
+              className="max-h-[94vh] max-w-[94vw] object-contain shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
