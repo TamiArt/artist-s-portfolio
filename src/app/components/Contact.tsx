@@ -1,12 +1,9 @@
 import { motion } from 'motion/react';
-import { useNavigate } from 'react-router';
-import { NavigationControls } from './NavigationControls';
 import { Mail, Instagram, Send } from 'lucide-react';
+import { PortfolioPageNavigation } from './common/PortfolioPageNavigation';
 
 // Отображает страницу контактов с каналами связи и формой сообщения.
 export function Contact() {
-  const navigate = useNavigate();
-
   const contactMethods = [
     {
       icon: <Mail className="h-5 w-5 text-white" />,
@@ -42,7 +39,7 @@ export function Contact() {
 
   return (
     <div className="relative min-h-screen w-screen overflow-x-hidden overflow-y-auto bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f1419]">
-      <NavigationControls onBack={() => navigate('/')} onHome={() => navigate('/')} />
+      <PortfolioPageNavigation />
 
       {/* Connection lines animation */}
       <div className="absolute inset-0 overflow-hidden opacity-10">

@@ -1,11 +1,8 @@
 import { motion } from 'motion/react';
-import { useNavigate } from 'react-router';
-import { NavigationControls } from './NavigationControls';
+import { PortfolioPageNavigation } from './common/PortfolioPageNavigation';
 
 // Показывает манифест проекта и ключевые принципы алгоритмической живописи.
 export function AboutManifesto() {
-  const navigate = useNavigate();
-
   const manifestoPrinciples = [
     {
       title: 'Человек создаёт смысл',
@@ -23,7 +20,7 @@ export function AboutManifesto() {
 
   return (
     <div className="relative min-h-screen overflow-y-auto bg-gradient-to-br from-[#2a1810] via-[#1a1410] to-[#0a0a08]">
-      <NavigationControls onBack={() => navigate('/')} onHome={() => navigate('/')} />
+      <PortfolioPageNavigation />
 
       {/* Ethereal background */}
       <motion.div

@@ -128,6 +128,25 @@
     @apply bg-background text-foreground;
   }
 
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes dashboard-twinkle {
+    0%,
+    100% {
+      opacity: 0.12;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.78;
+      transform: scale(1.4);
+    }
+  }
+
   /**
   * Default typography styles for HTML elements (h1-h4, p, label, button, input).
   * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.

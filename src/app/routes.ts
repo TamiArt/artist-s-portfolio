@@ -1,49 +1,58 @@
 import { createBrowserRouter } from "react-router";
-import { HomePage } from "./components/HomePage";
-import { AIIllustrations } from "./components/AIIllustrations";
-import { InteriorSketchingBook } from "./components/InteriorSketchingBook";
-import { ChildrensIllustration } from "./components/ChildrensIllustration";
-import { SocialMedia } from "./components/SocialMedia";
-import { CaseStudy } from "./components/CaseStudy";
-import { AboutManifesto } from "./components/AboutManifesto";
-import { Contact } from "./components/Contact";
-import { MZh } from "./components/MZh";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    Component: HomePage,
+    lazy: async () => ({
+      Component: (await import("./components/HomePage")).HomePage,
+    }),
   },
   {
     path: "/oil-paintings",
-    Component: MZh,
+    lazy: async () => ({
+      Component: (await import("./components/MZh")).MZh,
+    }),
   },
   {
     path: "/ai-illustrations",
-    Component: AIIllustrations,
+    lazy: async () => ({
+      Component: (await import("./components/AIIllustrations")).AIIllustrations,
+    }),
   },
   {
     path: "/interior-sketching",
-    Component: InteriorSketchingBook,
+    lazy: async () => ({
+      Component: (await import("./components/InteriorSketchingBook")).InteriorSketchingBook,
+    }),
   },
   {
     path: "/childrens-illustration",
-    Component: ChildrensIllustration,
+    lazy: async () => ({
+      Component: (await import("./components/ChildrensIllustration")).ChildrensIllustration,
+    }),
   },
   {
     path: "/social-media",
-    Component: SocialMedia,
+    lazy: async () => ({
+      Component: (await import("./components/SocialMedia")).SocialMedia,
+    }),
   },
   {
     path: "/case-study",
-    Component: CaseStudy,
+    lazy: async () => ({
+      Component: (await import("./components/CaseStudy")).CaseStudy,
+    }),
   },
   {
     path: "/about",
-    Component: AboutManifesto,
+    lazy: async () => ({
+      Component: (await import("./components/AboutManifesto")).AboutManifesto,
+    }),
   },
   {
     path: "/contact",
-    Component: Contact,
+    lazy: async () => ({
+      Component: (await import("./components/Contact")).Contact,
+    }),
   },
 ]);

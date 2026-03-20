@@ -1,11 +1,8 @@
 import { motion } from 'motion/react';
-import { useNavigate } from 'react-router';
-import { NavigationControls } from './NavigationControls';
+import { PortfolioPageNavigation } from './common/PortfolioPageNavigation';
 
 // Отрисовывает список кейсов с краткой информацией о проектах и услугах.
 export function CaseStudy() {
-  const navigate = useNavigate();
-
   const caseStudies = [
     {
       title: 'Брендинг для технологического стартапа',
@@ -29,7 +26,7 @@ export function CaseStudy() {
 
   return (
     <div className="relative min-h-screen w-screen overflow-y-auto overflow-x-hidden bg-gradient-to-br from-[#1a1a1a] via-[#2a2a2a] to-[#0a0a0a]">
-      <NavigationControls onBack={() => navigate('/')} onHome={() => navigate('/')} />
+      <PortfolioPageNavigation />
 
       {/* Spotlight effect */}
       <motion.div
